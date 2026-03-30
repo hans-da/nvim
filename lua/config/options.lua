@@ -28,3 +28,6 @@ vim.opt.splitbelow = true
 vim.opt.updatetime = 200
 vim.opt.timeoutlen = 300
 vim.opt.termguicolors = true
+
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "

@@ -1,9 +1,9 @@
-vim.keymap.set("n", "<leader>lf", function() require("lsp.format").format({ async = true }) end, { desc = "Format Buffer" })
+vim.keymap.set("n", "<leader>lf", function() require("conform").format({ async = true, lsp_fallback = true }) end, { desc = "Format Buffer" })
 
-vim.keymap.set("n", "<leader>rn", function() require("lsp.rename").rename() end, { desc = "Rename" })
+vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
 
 vim.keymap.set("n", "gd", function() require("telescope.builtin").lsp_definitions() end, { desc = "Goto Definition" })
-vim.keymap.set("n", "gD", function() require("telescope.builtin").lsp_declarations() end, { desc = "Goto Declaration" })
+vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Goto Declaration" })
 vim.keymap.set("n", "gi", function() require("telescope.builtin").lsp_implementations() end, { desc = "Goto Implementation" })
 vim.keymap.set("n", "gr", function() require("telescope.builtin").lsp_references() end, { desc = "Goto References" })
 vim.keymap.set("n", "gt", function() require("telescope.builtin").lsp_type_definitions() end, { desc = "Goto Type Definition" })
@@ -28,10 +28,6 @@ vim.keymap.set("n", "<leader>lS", function() vim.lsp.buf.workspace_symbol() end,
 vim.keymap.set("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, { desc = "Add Workspace Folder" })
 vim.keymap.set("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, { desc = "Remove Workspace Folder" })
 vim.keymap.set("n", "<leader>wl", function() print(vim.inspect(vim.lsp.buf.list_workspace_folders())) end, { desc = "List Workspace Folders" })
-
-vim.keymap.set("n", "<leader>am", "<cmd>lua vim.lsp.buf.add_workspace_folder()<CR>", { desc = "Add Workspace" })
-vim.keymap.set("n", "<leader>rm", "<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>", { desc = "Remove Workspace" })
-vim.keymap.set("n", "<leader>lm", "<cmd>lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))<CR>", { desc = "List Workspaces" })
 
 vim.keymap.set("i", "<C-a>", "<cmd>lua require('luasnip').jump(1)<CR>", { desc = "Snip Next" })
 vim.keymap.set("s", "<C-a>", "<cmd>lua require('luasnip').jump(1)<CR>", { desc = "Snip Next" })

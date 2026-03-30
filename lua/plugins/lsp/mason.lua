@@ -5,7 +5,6 @@ return {
   opts = {
     ensure_installed = {
       "tsgo",
-      "ts_ls",
       "html",
       "cssls",
       "angularls",
@@ -30,15 +29,5 @@ return {
   },
   config = function(_, opts)
     require("mason").setup(opts)
-    vim.defer_fn(function()
-      require("mason-registry").refresh(function()
-        for _, tool in ipairs(opts.ensure_installed) do
-          local ok, p = pcall(require("mason-registry").get_package, tool)
-          if ok and p and not p:is_installed() then
-            p:install()
-          end
-        end
-      end)
-    end, 1000)
   end,
 }

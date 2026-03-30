@@ -26,8 +26,7 @@ return {
     },
     inlay_hints = { enabled = true },
     servers = {
-      tsgo = {},
-      ts_ls = {
+      tsgo = {
         keys = {
           { "<leader>co", "<cmd>TypescriptOrganizeImports<CR>", desc = "Organize Imports" },
           { "<leader>cR", "<cmd>TypescriptRenameFile<CR>", desc = "Rename File" },
@@ -94,6 +93,11 @@ return {
       }, server_opts)
       vim.lsp.config[server] = config
     end
+
+    require("mason-lspconfig").setup({
+      ensure_installed = vim.tbl_keys(opts.servers),
+      automatic_installation = true,
+    })
 
     local ml = require("mason-lspconfig")
     local all_ms = ml.get_installed_servers()
