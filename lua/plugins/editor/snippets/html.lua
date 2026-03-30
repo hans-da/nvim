@@ -1,0 +1,21 @@
+return {
+  html = {
+    {
+      trig = "!",
+      desc = "HTML5 template",
+      snippet = {
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "  <head>",
+        "    <meta charset=\"UTF-8\">",
+        "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+        "    <title>${1:Title}</title>",
+        "  </head>",
+        "  <body>",
+        "    $0",
+        "  </body>",
+        "</html>",
+      },
+    },
+  },
+}
