@@ -308,6 +308,7 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
 - Highlight habilitado
 - Indent habilitado
 - Instalación automática de parsers
+- Evento de carga: BufReadPost, BufNewFile, BufEnter (para evitar延迟en highlight)
 
 ### Autocompletado (nvim-cmp)
 - Completado híbrido: LSP + Snippets + Buffer + Path
@@ -365,6 +366,16 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - `vim.lsp.enable` para activar servidores
 - No requiere lspconfig para configuración básica
 
+### Configuración de Plugins (IMPORTANT)
+
+**Telescope:**
+- NO usar `actions.which_buf` - no existe
+- NO cargar extensiones sin el plugin instalado (ej: `telescope.load_extension("notify")` requiere `telescope-notify.nvim`)
+
+**Which-key:**
+- Usar `win` en lugar de `window` (API actualizada)
+- Evitar opciones deprecated: `margin`, `position`, `winblend`, `key_labels`, `operators`, `popup_mappings`
+
 ---
 
 ## 📓 Bitácora de Cambios
@@ -384,6 +395,12 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - Agregado Harpoon (luego removido por errores)
 - Agregada navegación de funciones/clases via Telescope (gO, <leader>ss)
 - Simplificación de treesitter-textobjects
+
+### 2026-03-29 (actualizado)
+- Fix syntax highlighting: treesitter ahora usa eventos BufReadPost/BufNewFile/BufEnter
+- Fix telescope: removido actions.which_buf (no existe)
+- Fix telescope: removido telescope.load_extension("notify") (plugin no instalado)
+- Simplificación de which-key: eliminadas opciones deprecated
 
 ---
 

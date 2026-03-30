@@ -309,7 +309,32 @@ Los siguientes servidores se instalan automáticamente con Mason:
 ### Treesitter no funciona
 1. Instala el parser: `:TSInstall python` (ejemplo)
 2. O usa la instalación automática en config
+3. Si el highlight no aparece al abrir archivos con telescope/LSP: ejecutar `:LazySync` para recargar plugins
 
 ### Autocompletado no aparece
 1. Verifica que el LSP esté corriendo: `:LspInfo`
 2. Verifica cmp: `:CmpStatus`
+
+### Errores Comunes
+
+**Error: 'notify' extension doesn't exist**
+- Causa: Se intentó cargar telescope-notify sin tener el plugin instalado
+- Solución: No usar `telescope.load_extension("notify")` sin instalar el plugin primero
+
+**Error: invalid key: margin/position en which-key**
+- Causa: API de which-key cambió
+- Solución: Usar configuración simplificada sin opciones deprecated
+
+**Error: Key does not exist: actions.which_buf**
+- Causa: La acción `which_buf` no existe en telescope
+- Solución: Usar `"which_key"` en mappings en lugar de `actions.which_buf`
+
+---
+
+## Changelog Reciente
+
+### 2026-03-29
+- Fix syntax highlighting: treesitter ahora carga en BufReadPost/BufNewFile/BufEnter
+- Fix telescope: removido actions.which_buf
+- Fix telescope: removido telescope.load_extension("notify")
+- Simplificación de which-key: eliminadas opciones deprecated

@@ -77,7 +77,7 @@ return {
             ["G"] = actions.move_to_bottom,
             ["<C-u>"] = actions.preview_scrolling_up,
             ["<C-d>"] = actions.preview_scrolling_down,
-            ["?"] = actions.which_buf,
+            ["?"] = "which_key",
           },
         },
       },
@@ -85,7 +85,5 @@ return {
   end,
   config = function(_, opts)
     require("telescope").setup(opts)
-    local telescope = require("telescope")
-    telescope.load_extension("notify")
   end,
 }
