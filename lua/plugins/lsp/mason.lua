@@ -17,6 +17,9 @@ return {
       "jdtls",
       "kotlin-language-server",
       "elixir-ls",
+      "gopls",
+      "goimports",
+      "gofumpt",
     },
     ui = {
       border = "rounded",

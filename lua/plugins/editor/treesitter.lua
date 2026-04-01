@@ -44,6 +44,10 @@ return {
         "sass",
         "less",
         "angular",
+        "go",
+        "gomod",
+        "gowork",
+        "gosum",
       },
   },
 }

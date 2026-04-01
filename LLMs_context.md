@@ -102,6 +102,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 - `yamlls` - YAML
 - `clangd` - C/C++
 - `jdtls` - Java
+- `gopls` - Go
 
 ### Editor y Completado
 | Plugin | Descripción |
@@ -386,6 +387,12 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - Separación de keymaps (general, lsp, telescope)
 - Actualización de tsserver a ts_ls
 - Configuración de LSP usando API nativa de Neovim 0.11
+
+### 2026-03-31
+- Agregado soporte para Go (gopls, goimports, gofumpt)
+- Configuración de syntax highlighting para go, gomod, gowork, gosum
+- Configuración de LSP gopls con inlay hints y code lenses
+- Formateo automático al guardar para Go con conform.nvim
 
 ### 2026-03-30
 - Agregado jdtls para Java
