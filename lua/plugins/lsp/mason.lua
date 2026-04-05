@@ -15,7 +15,6 @@ return {
       "yamlls",
       "clangd",
       "jdtls",
-      "kotlin-language-server",
       "elixir-ls",
       "next-ls",
       "gopls",

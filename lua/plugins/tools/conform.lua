@@ -16,7 +16,6 @@ return {
       lua = { "stylua" },
       python = { "black" },
       elixir = { "mix_format" },
-      kotlin = { "ktlint" },
       java = { "google-java-format" },
       go = { "goimports", "gofumpt" },
     },
