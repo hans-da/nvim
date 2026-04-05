@@ -309,7 +309,8 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
 - Highlight habilitado
 - Indent habilitado
 - Instalación automática de parsers
-- Evento de carga: BufReadPost, BufNewFile, BufEnter (para evitar延迟en highlight)
+- **Carga inmediata**: `lazy = false` para asegurar el resaltado desde el inicio.
+- **Seguridad**: Autocmd para forzar `vim.treesitter.start()` en Neovim 0.11.
 
 ### Autocompletado (nvim-cmp)
 - Completado híbrido: LSP + Snippets + Buffer + Path
