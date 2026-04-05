@@ -2,6 +2,9 @@ return {
   "nvim-telescope/telescope.nvim",
   cmd = "Telescope",
   version = false,
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+  },
   keys = {
     { "<leader>,", "<cmd>Telescope buffers show_all_buffers=true<cr>", desc = "Switch Buffer" },
     { "<leader>/", "<cmd>Telescope live_grep<cr>", desc = "Grep (Root Dir)" },

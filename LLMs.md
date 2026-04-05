@@ -410,7 +410,8 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - Fix telescope: removido telescope.load_extension("notify") (plugin no instalado)
 - Simplificación de which-key: eliminadas opciones deprecated
 
-### 2026-04-04
+### 2026-04-05
+- **Fix Telescope**: Añadido `plenary.nvim` como dependencia (requerido por telescope pero no instalado automáticamente)
 - **Elixir**: Configuración completa de `elixirls` (con Dialyzer) y `next-ls` (con Credo).
 - **Tema**: Cambio de Catppuccin a **Tokyonight (Moon)** para mejorar compatibilidad y visibilidad.
 - **Fix**: Solución de *stack overflow* en `LuaSnip` al cargar snippets.

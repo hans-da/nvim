@@ -333,6 +333,9 @@ Los siguientes servidores se instalan automáticamente con Mason:
 
 ## Changelog Reciente
 
+### 2026-04-05
+- Fix Telescope: Añadido `plenary.nvim` como dependencia (error: module 'plenary.async' not found)
+
 ### 2026-03-29
 - Fix syntax highlighting: treesitter ahora carga en BufReadPost/BufNewFile/BufEnter
 - Fix telescope: removido actions.which_buf
