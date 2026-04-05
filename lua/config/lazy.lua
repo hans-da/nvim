@@ -20,6 +20,7 @@ require("lazy").setup({
 }, {
   install = { colorscheme = { "tokyonight" } },
   checker = { enabled = true },
+  rocks = { enabled = false },
   performance = {
     rtp = {
       disabled_plugins = {
