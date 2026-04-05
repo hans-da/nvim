@@ -409,6 +409,20 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - Fix telescope: removido telescope.load_extension("notify") (plugin no instalado)
 - Simplificación de which-key: eliminadas opciones deprecated
 
+### 2026-04-04
+- **Elixir**: Configuración completa de `elixirls` (con Dialyzer) y `next-ls` (con Credo).
+- **Tema**: Cambio de Catppuccin a **Tokyonight (Moon)** para mejorar compatibilidad y visibilidad.
+- **Fix**: Solución de *stack overflow* en `LuaSnip` al cargar snippets.
+- **Refactor**: Limpieza de archivos `init.lua` en plugins para usar `require` directo y evitar recursividad en `lazy.nvim`.
+- **Treesitter**: Ajuste de versión a `v0.9.2` para mantener compatibilidad con Neovim 0.11.
+
+---
+
+## ❌ Problemas por Resolver
+
+1. **Resaltado de Sintaxis (Treesitter)**: A pesar de tener los parsers de Elixir instalados (`elixir`, `heex`) y el LSP funcionando, el resaltado de sintaxis no se activa en archivos `.ex`. Se ha intentado fijar la versión a `v0.9.2`, pero el problema persiste. Posible conflicto con el `runtimepath` o el motor de sintaxis nativo de Vim en Neovim 0.11.
+2. **Sync de Plugins**: Algunos intentos de sincronización de Git para commits específicos fallaron. Se recomienda usar etiquetas (`tags`) en su lugar.
+
 ---
 
 ## 📋 Instrucciones para Agregar Funcionalidades

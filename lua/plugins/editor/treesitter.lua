@@ -1,6 +1,7 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  version = false,
+  -- Usamos la versión v0.9.2 que es estable para Neovim 0.11
+  version = "v0.9.2",
   build = ":TSUpdate",
   event = { "BufReadPost", "BufNewFile", "BufEnter" },
   dependencies = {
@@ -9,8 +10,13 @@ return {
   },
   main = "nvim-treesitter",
   opts = {
-    highlight = { enable = true },
+    highlight = { 
+      enable = true,
+      additional_vim_regex_highlighting = false,
+    },
     indent = { enable = true },
+    auto_install = true,
+    sync_install = false,
     ensure_installed = {
         "bash",
         "c",

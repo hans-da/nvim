@@ -79,6 +79,21 @@ return {
       jsonls = {},
       yamlls = {},
       jdtls = {},
+      elixirls = {
+        settings = {
+          elixirLS = {
+            dialyzerEnabled = true,
+            fetchDeps = false,
+          },
+        },
+      },
+      nextls = {
+        settings = {
+          nextls = {
+            credo = { enabled = true },
+          },
+        },
+      },
       gopls = {
         settings = {
           gopls = {

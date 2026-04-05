@@ -17,6 +17,7 @@ return {
       "jdtls",
       "kotlin-language-server",
       "elixir-ls",
+      "next-ls",
       "gopls",
       "goimports",
       "gofumpt",
