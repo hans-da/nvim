@@ -1,59 +1,36 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  -- Usamos la versión v0.9.2 que es estable para Neovim 0.11
-  version = "v0.9.2",
   build = ":TSUpdate",
-  event = { "BufReadPost", "BufNewFile", "BufEnter" },
+  lazy = false,
   dependencies = {
     "nvim-treesitter/nvim-treesitter-textobjects",
     "nvim-treesitter/nvim-treesitter-context",
   },
-  main = "nvim-treesitter",
-  opts = {
-    highlight = { 
-      enable = true,
-      additional_vim_regex_highlighting = false,
-    },
-    indent = { enable = true },
-    auto_install = true,
-    sync_install = false,
-    ensure_installed = {
-        "bash",
-        "c",
-        "diff",
-        "html",
-        "javascript",
-        "jsdoc",
-        "json",
-        "jsonc",
-        "lua",
-        "luadoc",
-        "luap",
-        "markdown",
-        "markdown_inline",
-        "python",
-        "query",
-        "regex",
-        "toml",
-        "tsx",
-        "typescript",
-        "vim",
-        "vimdoc",
-        "yaml",
-        "elixir",
-        "heex",
-        "kotlin",
-        "java",
-        "svelte",
-        "css",
-        "scss",
-        "sass",
-        "less",
-        "angular",
-        "go",
-        "gomod",
-        "gowork",
-        "gosum",
+  config = function()
+    require("nvim-treesitter.configs").setup({
+      ensure_installed = {
+        "bash", "c", "diff", "html", "javascript", "jsdoc", "json", "jsonc",
+        "lua", "luadoc", "luap", "markdown", "markdown_inline", "python",
+        "query", "regex", "toml", "tsx", "typescript", "vim", "vimdoc",
+        "yaml", "elixir", "heex", "kotlin", "java", "svelte", "css", "scss",
+        "angular", "go", "gomod", "gowork", "gosum",
       },
-  },
+      highlight = {
+        enable = true,
+        additional_vim_regex_highlighting = false,
+      },
+      indent = { enable = true },
+    })
+
+    -- Forzar el inicio de Treesitter en Neovim 0.11
+    vim.api.nvim_create_autocmd({ "FileType" }, {
+      callback = function()
+        local bufnr = vim.api.nvim_get_current_buf()
+        local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
+        if lang then
+          pcall(vim.treesitter.start, bufnr, lang)
+        end
+      end,
+    })
+  end,
 }
