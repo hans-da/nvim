@@ -76,6 +76,7 @@ return {
         },
       },
       pyright = {},
+      clangd = {},
       jsonls = {},
       yamlls = {},
       jdtls = {},
