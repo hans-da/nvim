@@ -339,6 +339,8 @@ Los siguientes servidores se instalan automáticamente con Mason:
 ### 2026-04-07
 - Agregado `smear-cursor.nvim` para animaciones de movimiento del cursor.
 - **Telescope**: Agregada extensión `file-browser` y atajo `<leader>fd` para navegar directorios con vista previa de código. Ajustado `preview_cutoff` para mejorar la visibilidad de la previsualización.
+- **LSP Java**: Configurado soporte para Lombok (`lombok.jar`) en `jdtls`.
+- **Diagnósticos**: Habilitada ventana flotante automática (`CursorHold`) y atajo `<leader>cd` para ver mensajes de error completos sin que se corten.
 
 ### 2026-04-05
 - Fix Telescope: Añadido `plenary.nvim` como dependencia (error: module 'plenary.async' not found)

@@ -79,7 +79,12 @@ return {
       clangd = {},
       jsonls = {},
       yamlls = {},
-      jdtls = {},
+      jdtls = {
+        cmd = {
+          "jdtls",
+          "--jvm-arg=-javaagent:/home/hrlm/.local/share/nvim/mason/packages/jdtls/lombok.jar",
+        },
+      },
       elixirls = {
         settings = {
           elixirLS = {
@@ -137,6 +142,23 @@ return {
   config = function(_, opts)
     vim.diagnostic.config(opts.diagnostics)
     vim.lsp.inlay_hint.enable(opts.inlay_hints.enabled)
+
+    -- Muestra el mensaje de error completo en una ventana flotante
+    vim.api.nvim_create_autocmd("CursorHold", {
+      callback = function()
+        vim.diagnostic.open_float(nil, {
+          focusable = false,
+          close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
+          border = "rounded",
+          source = "always",
+          prefix = " ",
+          scope = "cursor",
+        })
+      end,
+    })
+
+    -- Atajo para ver diagnóstico manualmente
+    vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 
     local capabilities = vim.deepcopy(require("cmp_nvim_lsp").default_capabilities())
 
