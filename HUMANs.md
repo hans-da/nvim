@@ -37,8 +37,9 @@ Los plugins se instalarán automáticamente con lazy.nvim.
 │       │   └── trouble.lua
 │       ├── ui/          (tema y UI)
 │       │   ├── init.lua
-│       │   ├── catppuccin.lua
+│       │   ├── tokyonight.lua
 │       │   ├── noice.lua
+│       │   ├── smear-cursor.lua
 │       │   └── which-key.lua
 │       ├── tools/       (telescope, conform)
 │       │   ├── init.lua
@@ -72,6 +73,7 @@ Los plugins se instalarán automáticamente con lazy.nvim.
 | `catppuccin/nvim` | Tema colorscheme |
 | `folke/noice.nvim` | UI mejorada para mensajes |
 | `folke/which-key.nvim` | Menú de atajos |
+| `sphamba/smear-cursor.nvim` | Animaciones de cursor |
 
 ### LSP (Language Server Protocol)
 | Plugin | Descripción |
@@ -332,6 +334,9 @@ Los siguientes servidores se instalan automáticamente con Mason:
 ---
 
 ## Changelog Reciente
+
+### 2026-04-07
+- Agregado `smear-cursor.nvim` para animaciones de movimiento del cursor.
 
 ### 2026-04-05
 - Fix Telescope: Añadido `plenary.nvim` como dependencia (error: module 'plenary.async' not found)

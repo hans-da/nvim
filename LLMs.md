@@ -42,8 +42,9 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 │       │   └── trouble.lua       (panel de diagnósticos)
 │       ├── ui/                   (configuración de interfaz)
 │       │   ├── init.lua
-│       │   ├── catppuccin.lua    (tema de colores)
+│       │   ├── tokyonight.lua    (tema de colores)
 │       │   ├── noice.lua         (UI mejorada)
+│       │   ├── smear-cursor.lua  (animaciones de cursor)
 │       │   └── which-key.lua     (menú de atajos)
 │       ├── tools/                (herramientas)
 │       │   ├── init.lua
@@ -77,6 +78,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 | `catppuccin/nvim` | Tema de colores Catppuccin (sabor mocha) | Configuración completa con integraciones para treesitter, telescope, cmp, etc. |
 | `folke/noice.nvim` | UI mejorada para mensajes/notificaciones | Personalizado para filtrar mensajes de "lines changed" |
 | `folke/which-key.nvim` | Menú flotante de atajos | Configuración básica, detección automática de grupos |
+| `sphamba/smear-cursor.nvim` | Animaciones de cursor | Rastro animado al mover el cursor |
 
 ### LSP (Language Server Protocol)
 | Plugin | Descripción |
@@ -382,7 +384,11 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 
 ## 📓 Bitácora de Cambios
 
-### 2026-03-29
+### 2026-04-07
+- **Animaciones**: Agregado `smear-cursor.nvim` para dar feedback visual al movimiento del cursor. Integración con el tema Tokyonight.
+
+### 2026-04-05
+
 - Corrección de error de nvim-treesitter (API changed)
 - Refactorización modular de plugins (lsp, ui, tools, editor, git)
 - Separación de keymaps (general, lsp, telescope)
