@@ -3,7 +3,8 @@ return {
   lazy = false,
   priority = 1000,
   opts = {
-    style = "moon", -- Puedes probar "storm", "night" o "day"
+    style = "moon", -- Tema oscuro
+    light_style = "day", -- Tema claro al detectar OS en modo luz
     transparent = false,
     terminal_colors = true,
     styles = {
@@ -23,8 +24,7 @@ return {
     on_highlights = function(highlights, colors) end,
   },
   config = function(_, opts)
-    local tokyonight = require("tokyonight")
-    tokyonight.setup(opts)
-    tokyonight.load()
+    require("tokyonight").setup(opts)
+    vim.cmd.colorscheme("tokyonight")
   end,
 }
