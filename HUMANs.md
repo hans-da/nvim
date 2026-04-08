@@ -1,7 +1,7 @@
 # Neovim Configuration - Documentación Completa
 
 ## Requisitos
-- Neovim 0.10+
+- Neovim 0.12+
 - Git
 - npm (para LSPs)
 
