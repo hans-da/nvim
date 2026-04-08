@@ -20,6 +20,7 @@ return {
       "gopls",
       "goimports",
       "gofumpt",
+      "rust-analyzer",
     },
     ui = {
       border = "rounded",

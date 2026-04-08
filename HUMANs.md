@@ -129,6 +129,7 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `jsonls` - JSON
 - `yamlls` - YAML
 - `clangd` - C/C++
+- `rust_analyzer` - Rust
 
 ---
 
@@ -144,7 +145,7 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `vim`, `vimdoc`, `yaml`
 - `kotlin`, `java`
 - `svelte`, `css`, `scss`, `sass`, `less`
-- `angular`
+- `angular`, `rust`
 
 ---
 

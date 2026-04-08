@@ -18,6 +18,7 @@ return {
       java = { "google-java-format" },
       kotlin = { "ktlint" },
       go = { "goimports", "gofumpt" },
+      rust = { "rustfmt" },
     },
     format_on_save = {
       timeout_ms = 500,

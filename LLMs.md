@@ -103,6 +103,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 - `clangd` - C/C++
 - `jdtls` - Java
 - `gopls` - Go
+- `rust_analyzer` - Rust
 
 ### Editor y Completado
 | Plugin | Descripción |
@@ -121,7 +122,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 | `m4xshen/autoclose.nvim` | Auto-cerrar pares de caracteres |
 
 **Parsers Treesitter instalados**:
-bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown, markdown_inline, python, query, regex, toml, tsx, typescript, vim, vimdoc, yaml, kotlin, java, svelte, css, scss, sass, less, angular
+bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown, markdown_inline, python, query, regex, toml, tsx, typescript, vim, vimdoc, yaml, kotlin, java, svelte, css, scss, sass, less, angular, rust
 
 ### Herramientas
 | Plugin | Descripción |

@@ -13,7 +13,7 @@ return {
         "lua", "luadoc", "luap", "markdown", "markdown_inline", "python",
         "query", "regex", "toml", "tsx", "typescript", "vim", "vimdoc",
         "yaml", "java", "kotlin", "svelte", "css", "scss",
-        "angular", "go", "gomod", "gowork", "gosum",
+        "angular", "go", "gomod", "gowork", "gosum", "rust",
       },
       highlight = {
         enable = true,
