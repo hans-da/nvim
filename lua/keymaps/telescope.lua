@@ -5,6 +5,7 @@ vim.keymap.set("n", "<leader>fr", "<cmd>Telescope oldfiles<cr>", { desc = "Recen
 vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Buffers" })
 vim.keymap.set("n", "<leader>gf", "<cmd>Telescope git_files<cr>", { desc = "Git Files" })
 vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find Files (Root Dir)" })
+vim.keymap.set("n", "<leader>fd", "<cmd>Telescope file_browser path=%:p:h select_buffer=true<cr>", { desc = "File Browser" })
 vim.keymap.set("n", "<leader>fc", "<cmd>Telescope grep_string<cr>", { desc = "Find Word Under Cursor" })
 vim.keymap.set("n", "<leader>fw", "<cmd>Telescope live_grep<cr>", { desc = "Find Word (Root Dir)" })
 vim.keymap.set("n", "<leader>fW", "<cmd>Telescope live_grep word_match=-w<cr>", { desc = "Find Word (Whole Match)" })

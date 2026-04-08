@@ -4,6 +4,7 @@ return {
   version = false,
   dependencies = {
     "nvim-lua/plenary.nvim",
+    "nvim-telescope/telescope-file-browser.nvim",
   },
   keys = {
     { "<leader>,", "<cmd>Telescope buffers show_all_buffers=true<cr>", desc = "Switch Buffer" },
@@ -13,6 +14,7 @@ return {
     { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
     { "<leader>gf", "<cmd>Telescope git_files<cr>", desc = "Git Files" },
     { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files (Root Dir)" },
+    { "<leader>fd", "<cmd>Telescope file_browser path=%:p:h select_buffer=true<cr>", desc = "File Browser" },
     { "<leader>fc", "<cmd>Telescope grep_string<cr>", desc = "Find Word Under Cursor" },
     { "<leader>fw", "<cmd>Telescope live_grep<cr>", desc = "Find Word (Root Dir)" },
     { "<leader>fW", "<cmd>Telescope live_grep word_match=-w<cr>", desc = "Find Word (Whole Match)" },
@@ -41,14 +43,13 @@ return {
           horizontal = {
             prompt_position = "top",
             preview_width = 0.55,
-            results_width = 0.8,
           },
           vertical = {
             mirror = false,
           },
           width = 0.87,
           height = 0.80,
-          preview_cutoff = 120,
+          preview_cutoff = 1, -- Enable preview even on small screens
         },
         mappings = {
           i = {
@@ -84,9 +85,26 @@ return {
           },
         },
       },
+      extensions = {
+        file_browser = {
+          theme = "ivy",
+          -- disables netrw and use telescope-file-browser in its place
+          hijack_netrw = true,
+          mappings = {
+            ["i"] = {
+              -- your custom insert mode mappings
+            },
+            ["n"] = {
+              -- your custom normal mode mappings
+            },
+          },
+        },
+      },
     }
   end,
   config = function(_, opts)
-    require("telescope").setup(opts)
+    local telescope = require("telescope")
+    telescope.setup(opts)
+    telescope.load_extension("file_browser")
   end,
 }

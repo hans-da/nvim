@@ -386,6 +386,7 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 
 ### 2026-04-07
 - **Animaciones**: Agregado `smear-cursor.nvim` para dar feedback visual al movimiento del cursor. Integración con el tema Tokyonight.
+- **Navegación**: Instalada extensión `telescope-file-browser.nvim`. Configurado atajo `<leader>fd` para explorar directorios con vista previa de código. Ajustado `preview_cutoff = 1` en Telescope para garantizar la previsualización en la mayoría de resoluciones.
 
 ### 2026-04-05
 

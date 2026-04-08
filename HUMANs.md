@@ -181,6 +181,7 @@ Los siguientes servidores se instalan automáticamente con Mason:
 | Atajo | Descripción |
 |-------|-------------|
 | `<leader>ff` | Buscar archivos |
+| `<leader>fd` | Explorar directorio (file browser) |
 | `<leader>fb` | Buscar en buffers |
 | `<leader>fr` | Archivos recientes |
 | `<leader>/` | Grep en proyecto |
@@ -337,6 +338,7 @@ Los siguientes servidores se instalan automáticamente con Mason:
 
 ### 2026-04-07
 - Agregado `smear-cursor.nvim` para animaciones de movimiento del cursor.
+- **Telescope**: Agregada extensión `file-browser` y atajo `<leader>fd` para navegar directorios con vista previa de código. Ajustado `preview_cutoff` para mejorar la visibilidad de la previsualización.
 
 ### 2026-04-05
 - Fix Telescope: Añadido `plenary.nvim` como dependencia (error: module 'plenary.async' not found)
