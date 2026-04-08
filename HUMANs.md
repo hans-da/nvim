@@ -125,7 +125,7 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `emmet_ls` - Emmet
 - `lua_ls` - Lua
 - `pyright` - Python
-- `kotlin-language-server` - Kotlin
+- `kotlin_language_server` - Kotlin
 - `jsonls` - JSON
 - `yamlls` - YAML
 - `clangd` - C/C++
@@ -329,6 +329,10 @@ Los siguientes servidores se instalan automáticamente con Mason:
 **Error: Key does not exist: actions.which_buf**
 - Causa: La acción `which_buf` no existe en telescope
 - Solución: Usar `"which_key"` en mappings en lugar de `actions.which_buf`
+
+**Error: Símbolos básicos de Kotlin no reconocidos (ej. `println`)**
+- Causa: Kotlin Language Server (`kotlin_language_server`) requiere estar dentro de un proyecto estructurado (como Gradle o Maven). Sin esto, no puede enlazar la Standard Library (stdlib) donde reside `println`.
+- Solución: Crea un proyecto con Gradle (`gradle init`), tener Kotlin instalado en tu OS, y abrir Neovim desde el directorio raíz del proyecto (donde está `build.gradle.kts` o `build.gradle`). Construye el proyecto una vez (`./gradlew build`) para descargar dependencias.
 
 ---
 

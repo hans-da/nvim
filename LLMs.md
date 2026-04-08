@@ -97,7 +97,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 - `emmet_ls` - Emmet (snippets HTML/CSS)
 - `lua_ls` - Lua
 - `pyright` - Python
-- `kotlin-language-server` - Kotlin
+- `kotlin_language_server` - Kotlin
 - `jsonls` - JSON
 - `yamlls` - YAML
 - `clangd` - C/C++
@@ -362,6 +362,10 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
    - Causa: Configuración antigua de spec
    - Solución: Usar config simplificada sin spec manual
 
+6. **Error "Unresolved reference: println" en archivos de Kotlin**
+   - Causa: `kotlin_language_server` necesita la estructura de un proyecto (Gradle o Maven) para indexar la Standard Library (`stdlib`). No funciona correctamente con archivos sueltos `.kt`.
+   - Solución: Generar un proyecto con Gradle (`gradle init`), asegurar la instalación global de Kotlin, y ejecutar un build al menos una vez para preparar las dependencias y el root path.
+
 ### API de Neovim 0.11+
 Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - `vim.lsp.config` en lugar de `lspconfig`
@@ -382,7 +386,7 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 
 ## ❌ Problemas por Resolver
 
-Ninguno por ahora.
+1. **Kotlin Language Server (`kotlin_language_server`) limitación con Gradle:** A pesar de inicializar proyectos estructurados y compilar previamente (`gradlew build`), el servidor de Kotlin dentro de la configuración nativa de Neovim continúa sin poder indexar la Standard Library (marcando `println` como *UNRESOLVED_REFERENCE*). Posible bug de KLS al usar el flag default de `options` nativo de neovim en vez de utilidades tipo `lspconfig`. Temporalmente listado como *work in progress*.
 
 ---
 

@@ -16,6 +16,7 @@ return {
       lua = { "stylua" },
       python = { "black" },
       java = { "google-java-format" },
+      kotlin = { "ktlint" },
       go = { "goimports", "gofumpt" },
     },
     format_on_save = {

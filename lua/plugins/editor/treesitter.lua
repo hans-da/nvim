@@ -12,7 +12,7 @@ return {
         "bash", "c", "diff", "html", "javascript", "jsdoc", "json", "jsonc",
         "lua", "luadoc", "luap", "markdown", "markdown_inline", "python",
         "query", "regex", "toml", "tsx", "typescript", "vim", "vimdoc",
-        "yaml", "java", "svelte", "css", "scss",
+        "yaml", "java", "kotlin", "svelte", "css", "scss",
         "angular", "go", "gomod", "gowork", "gosum",
       },
       highlight = {
