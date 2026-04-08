@@ -97,7 +97,6 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 - `emmet_ls` - Emmet (snippets HTML/CSS)
 - `lua_ls` - Lua
 - `pyright` - Python
-- `elixirls` - Elixir
 - `kotlin-language-server` - Kotlin
 - `jsonls` - JSON
 - `yamlls` - YAML
@@ -122,7 +121,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 | `m4xshen/autoclose.nvim` | Auto-cerrar pares de caracteres |
 
 **Parsers Treesitter instalados**:
-bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown, markdown_inline, python, query, regex, toml, tsx, typescript, vim, vimdoc, yaml, elixir, heex, kotlin, java, svelte, css, scss, sass, less, angular
+bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown, markdown_inline, python, query, regex, toml, tsx, typescript, vim, vimdoc, yaml, kotlin, java, svelte, css, scss, sass, less, angular
 
 ### Herramientas
 | Plugin | Descripción |
@@ -381,55 +380,9 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 
 ---
 
-## 📓 Bitácora de Cambios
-
-### 2026-04-07
-- **Animaciones**: Agregado `smear-cursor.nvim` para dar feedback visual al movimiento del cursor. Integración con el tema Tokyonight.
-- **Navegación**: Instalada extensión `telescope-file-browser.nvim`. Configurado atajo `<leader>fd` para explorar directorios con vista previa de código. Ajustado `preview_cutoff = 1` en Telescope para garantizar la previsualización en la mayoría de resoluciones.
-
-### 2026-04-05
-
-- Corrección de error de nvim-treesitter (API changed)
-- Refactorización modular de plugins (lsp, ui, tools, editor, git)
-- Separación de keymaps (general, lsp, telescope)
-- Actualización de tsserver a ts_ls
-- Configuración de LSP usando API nativa de Neovim 0.11
-
-### 2026-03-31
-- Agregado soporte para Go (gopls, goimports, gofumpt)
-- Configuración de syntax highlighting para go, gomod, gowork, gosum
-- Configuración de LSP gopls con inlay hints y code lenses
-- Formateo automático al guardar para Go con conform.nvim
-
-### 2026-03-30
-- Agregado jdtls para Java
-- Agregado autoclose.nvim para auto-cerrar paréntesis
-- Agregado snippet de HTML (! para plantilla)
-- Agregado Neo-tree (luego removido por errores)
-- Agregado Harpoon (luego removido por errores)
-- Agregada navegación de funciones/clases via Telescope (gO, <leader>ss)
-- Simplificación de treesitter-textobjects
-
-### 2026-03-29 (actualizado)
-- Fix syntax highlighting: treesitter ahora usa eventos BufReadPost/BufNewFile/BufEnter
-- Fix telescope: removido actions.which_buf (no existe)
-- Fix telescope: removido telescope.load_extension("notify") (plugin no instalado)
-- Simplificación de which-key: eliminadas opciones deprecated
-
-### 2026-04-05
-- **Fix Telescope**: Añadido `plenary.nvim` como dependencia (requerido por telescope pero no instalado automáticamente)
-- **Elixir**: Configuración completa de `elixirls` (con Dialyzer) y `next-ls` (con Credo).
-- **Tema**: Cambio de Catppuccin a **Tokyonight (Moon)** para mejorar compatibilidad y visibilidad.
-- **Fix**: Solución de *stack overflow* en `LuaSnip` al cargar snippets.
-- **Refactor**: Limpieza de archivos `init.lua` en plugins para usar `require` directo y evitar recursividad en `lazy.nvim`.
-- **Treesitter**: Ajuste de versión a `v0.9.2` para mantener compatibilidad con Neovim 0.11.
-
----
-
 ## ❌ Problemas por Resolver
 
-1. **Resaltado de Sintaxis (Treesitter)**: A pesar de tener los parsers de Elixir instalados (`elixir`, `heex`) y el LSP funcionando, el resaltado de sintaxis no se activa en archivos `.ex`. Se ha intentado fijar la versión a `v0.9.2`, pero el problema persiste. Posible conflicto con el `runtimepath` o el motor de sintaxis nativo de Vim en Neovim 0.11.
-2. **Sync de Plugins**: Algunos intentos de sincronización de Git para commits específicos fallaron. Se recomienda usar etiquetas (`tags`) en su lugar.
+Ninguno por ahora.
 
 ---
 

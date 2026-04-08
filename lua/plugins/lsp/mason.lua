@@ -15,8 +15,6 @@ return {
       "yamlls",
       "clangd",
       "jdtls",
-      "elixir-ls",
-      "next-ls",
       "gopls",
       "goimports",
       "gofumpt",

@@ -15,7 +15,6 @@ return {
       ["markdown.mdx"] = { "prettier" },
       lua = { "stylua" },
       python = { "black" },
-      elixir = { "mix_format" },
       java = { "google-java-format" },
       go = { "goimports", "gofumpt" },
     },

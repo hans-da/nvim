@@ -125,7 +125,6 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `emmet_ls` - Emmet
 - `lua_ls` - Lua
 - `pyright` - Python
-- `elixirls` - Elixir
 - `kotlin-language-server` - Kotlin
 - `jsonls` - JSON
 - `yamlls` - YAML
@@ -143,7 +142,6 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `query`, `regex`
 - `toml`, `tsx`, `typescript`
 - `vim`, `vimdoc`, `yaml`
-- `elixir`, `heex`
 - `kotlin`, `java`
 - `svelte`, `css`, `scss`, `sass`, `less`
 - `angular`

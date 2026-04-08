@@ -85,21 +85,6 @@ return {
           "--jvm-arg=-javaagent:/home/hrlm/.local/share/nvim/mason/packages/jdtls/lombok.jar",
         },
       },
-      elixirls = {
-        settings = {
-          elixirLS = {
-            dialyzerEnabled = true,
-            fetchDeps = false,
-          },
-        },
-      },
-      nextls = {
-        settings = {
-          nextls = {
-            credo = { enabled = true },
-          },
-        },
-      },
       gopls = {
         settings = {
           gopls = {
