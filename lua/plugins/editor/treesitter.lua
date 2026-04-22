@@ -1,5 +1,6 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "master",
   build = ":TSUpdate",
   lazy = false,
   dependencies = {
@@ -7,7 +8,7 @@ return {
     "nvim-treesitter/nvim-treesitter-context",
   },
   config = function()
-    require("nvim-treesitter").setup({
+    require("nvim-treesitter.configs").setup({
       ensure_installed = {
         "bash", "c", "diff", "html", "javascript", "jsdoc", "json", "jsonc",
         "lua", "luadoc", "luap", "markdown", "markdown_inline", "python",

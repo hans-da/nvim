@@ -21,7 +21,11 @@ return {
     dim_inactive = false,
     lualine_bold = false,
     on_colors = function(colors) end,
-    on_highlights = function(highlights, colors) end,
+    on_highlights = function(hl, c)
+      -- Fix for treesitter in Neovim 0.10+ where from/import and modules blend together
+      hl["@keyword.import"] = { fg = c.magenta, italic = true }
+      hl["@module"] = { fg = c.fg }
+    end,
   },
   config = function(_, opts)
     require("tokyonight").setup(opts)
