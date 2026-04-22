@@ -141,49 +141,24 @@ return {
     vim.diagnostic.config(opts.diagnostics)
     vim.lsp.inlay_hint.enable(opts.inlay_hints.enabled)
 
-    -- Muestra el mensaje de error completo en una ventana flotante
-    vim.api.nvim_create_autocmd("CursorHold", {
-      callback = function()
-        vim.diagnostic.open_float(nil, {
-          focusable = false,
-          close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
-          border = "rounded",
-          source = "always",
-          prefix = " ",
-          scope = "cursor",
-        })
-      end,
-    })
-
     -- Atajo para ver diagnóstico manualmente
     vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 
     local capabilities = vim.deepcopy(require("cmp_nvim_lsp").default_capabilities())
 
-    local function setup_server(server, server_opts)
-      local config = vim.tbl_deep_extend("force", {
-        capabilities = capabilities,
-      }, server_opts)
-      vim.lsp.config[server] = config
-    end
-
     require("mason-lspconfig").setup({
       ensure_installed = vim.tbl_keys(opts.servers),
       automatic_installation = true,
+      handlers = {
+        function(server_name)
+          local server_opts = vim.tbl_deep_extend("force", {
+            capabilities = vim.deepcopy(capabilities),
+          }, opts.servers[server_name] or {})
+          
+          -- Configuracion con nvim-lspconfig
+          require("lspconfig")[server_name].setup(server_opts)
+        end,
+      },
     })
-
-    local ml = require("mason-lspconfig")
-    local all_ms = ml.get_installed_servers()
-    for _, server in ipairs(all_ms) do
-      local server_opts = opts.servers[server] or {}
-      setup_server(server, server_opts)
-    end
-    for server, server_opts in pairs(opts.servers) do
-      if not vim.tbl_contains(all_ms, server) then
-        setup_server(server, server_opts)
-      end
-    end
-
-    vim.lsp.enable(vim.tbl_keys(opts.servers))
   end,
 }
