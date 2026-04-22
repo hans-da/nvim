@@ -135,6 +135,12 @@ return {
           },
         },
       },
+      tailwindcss = {},
+      dockerls = {},
+      docker_compose_language_service = {},
+      sqlls = {},
+      bashls = {},
+      terraformls = {},
     },
   },
   config = function(_, opts)

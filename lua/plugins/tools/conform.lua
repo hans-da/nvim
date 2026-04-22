@@ -19,6 +19,12 @@ return {
       kotlin = { "ktlint" },
       go = { "goimports", "gofumpt" },
       rust = { "rustfmt" },
+      sh = { "shfmt" },
+      bash = { "shfmt" },
+      sql = { "sqlfluff" },
+      terraform = { "terraform_fmt" },
+      tf = { "terraform_fmt" },
+      hcl = { "terraform_fmt" },
     },
     format_on_save = {
       timeout_ms = 500,

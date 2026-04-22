@@ -15,6 +15,7 @@ return {
         "query", "regex", "toml", "tsx", "typescript", "vim", "vimdoc",
         "yaml", "java", "kotlin", "svelte", "css", "scss",
         "angular", "go", "gomod", "gowork", "gosum", "rust",
+        "dockerfile", "sql", "terraform", "hcl",
       },
       highlight = {
         enable = true,
