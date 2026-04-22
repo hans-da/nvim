@@ -344,8 +344,8 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
 ### Errores Comunes y Soluciones
 
 1. **Error de módulo nvim-treesitter.configs**
-   - Causa: API de treesitter cambió drásticamente en la rama main (que requiere Neovim 0.12+) eliminando el módulo `nvim-treesitter.configs`.
-   - Solución: Mantener `branch = "master"` en la especificación del plugin en lazy.nvim para garantizar retrocompatibilidad y poder seguir usando `require("nvim-treesitter.configs").setup()`. NO uses `require("nvim-treesitter").setup()`.
+   - Causa: API de treesitter cambió en versiones recientes
+   - Solución: Usar `require("nvim-treesitter").setup()` en lugar de `require("nvim-treesitter.configs").setup()`
 
 2. **Error de tsserver deprecated**
    - Causa: El servidor tsserver fue renombrado a ts_ls o tsgo
