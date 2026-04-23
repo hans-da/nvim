@@ -19,6 +19,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 
 #### Dependencias Críticas (Fedora)
 - `tree-sitter-cli` (Instalar con `dnf`, **NO** con `npm`).
+- `java-21-openjdk-devel` (Mínimo **Java 21** para que `jdtls` funcione).
 - `gcc-c++`, `make`, `unzip`, `git`, `curl` (Para compilación de parsers y LSPs).
 - `ripgrep`, `fd-find` (Para Telescope).
 

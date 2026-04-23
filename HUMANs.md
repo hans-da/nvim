@@ -13,6 +13,10 @@ sudo dnf install tree-sitter-cli
 
 # Recomendado para LSPs (Mason)
 sudo dnf install nodejs npm python3 python3-pip
+
+# REQUERIDO para Java (jdtls requiere v21+)
+# Si usas SDKMAN!: sdk install java 21.x.x-tem
+sudo dnf install java-21-openjdk-devel
 ```
 
 ---
