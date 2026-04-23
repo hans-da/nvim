@@ -14,9 +14,13 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 **Tu tarea es ayudar a mantener, extender y documentar esta configuración de Neovim.**
 
 ### Información del Sistema
-- **Neovim Version**: v0.12+ (Build type: RelWithDebInfo)
-- **Plataforma**: Linux
+- **Plataforma**: Linux (Fedora 43+)
 - **Gestor de Plugins**: lazy.nvim
+
+#### Dependencias Críticas (Fedora)
+- `tree-sitter-cli` (Instalar con `dnf`, **NO** con `npm`).
+- `gcc-c++`, `make`, `unzip`, `git`, `curl` (Para compilación de parsers y LSPs).
+- `ripgrep`, `fd-find` (Para Telescope).
 
 ### Estructura del Proyecto
 ```
@@ -97,7 +101,6 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 - `emmet_ls` - Emmet (snippets HTML/CSS)
 - `lua_ls` - Lua
 - `pyright` - Python
-- `kotlin_language_server` - Kotlin
 - `jsonls` - JSON
 - `yamlls` - YAML
 - `clangd` - C/C++
@@ -122,7 +125,7 @@ Eres un experto desarrollador de software con más de 10 años de experiencia ut
 | `m4xshen/autoclose.nvim` | Auto-cerrar pares de caracteres |
 
 **Parsers Treesitter instalados**:
-bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown, markdown_inline, python, query, regex, toml, tsx, typescript, vim, vimdoc, yaml, kotlin, java, svelte, css, scss, sass, less, angular, rust
+bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown, markdown_inline, python, query, regex, toml, tsx, typescript, vim, vimdoc, yaml, java, svelte, css, scss, sass, less, angular, rust
 
 ### Herramientas
 | Plugin | Descripción |
@@ -343,9 +346,12 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
 
 ### Errores Comunes y Soluciones
 
-1. **Error de módulo nvim-treesitter.configs**
-   - Causa: API de treesitter cambió en versiones recientes
-   - Solución: Usar `require("nvim-treesitter").setup()` en lugar de `require("nvim-treesitter.configs").setup()`
+1. **Arquitectura de Treesitter en Neovim 0.12+ (IMPORTANTE)**
+   - Neovim 0.12+ tiene su propio motor nativo de Treesitter sincronizado internamente.
+   - **SOLUCIÓN:** Utilizamos la rama `main` de `nvim-treesitter` (`branch = "main"`).
+   - **API:** NO uses `require("nvim-treesitter.configs").setup()`, ya no existe en la rama `main`. Usa `require("nvim-treesitter").setup()` para configuraciones globales y `require("nvim-treesitter").install({...})` para instalar parsers.
+   - **Parsers:** Neovim 0.12 ya incluye nativamente `markdown`, `markdown_inline`, `c`, `lua`, `vim`, `vimdoc`, `query`. NO intentes instalarlos externamente, se producirán errores de tipo `nil value` (range).
+   - **Resaltado:** Se activa automáticamente mediante autocmds usando `vim.treesitter.start()` en `lua/config/autocmds.lua`. No es necesario un plugin de resaltado aparte.
 
 2. **Error de tsserver deprecated**
    - Causa: El servidor tsserver fue renombrado a ts_ls o tsgo
@@ -362,10 +368,6 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
 5. **Advertencias de which-key**
    - Causa: Configuración antigua de spec
    - Solución: Usar config simplificada sin spec manual
-
-6. **Error "Unresolved reference: println" en archivos de Kotlin**
-   - Causa: `kotlin_language_server` necesita la estructura de un proyecto (Gradle o Maven) para indexar la Standard Library (`stdlib`). No funciona correctamente con archivos sueltos `.kt`.
-   - Solución: Generar un proyecto con Gradle (`gradle init`), asegurar la instalación global de Kotlin, y ejecutar un build al menos una vez para preparar las dependencias y el root path.
 
 ### API de Neovim 0.11+
 Esta configuración usa la API nativa de LSP de Neovim 0.10+:
@@ -385,16 +387,13 @@ Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 
 ---
 
-## ❌ Problemas por Resolver
-
-1. **Kotlin Language Server (`kotlin_language_server`) limitación con Gradle:** A pesar de inicializar proyectos estructurados y compilar previamente (`gradlew build`), el servidor de Kotlin dentro de la configuración nativa de Neovim continúa sin poder indexar la Standard Library (marcando `println` como *UNRESOLVED_REFERENCE*). Posible bug de KLS al usar el flag default de `options` nativo de neovim en vez de utilidades tipo `lspconfig`. Temporalmente listado como *work in progress*.
-
----
-
 ## 📋 Instrucciones para Agregar Funcionalidades
 
-Al agregar nuevas funcionalidades a esta configuración:
+> [!CAUTION]
+> **REGLA DE ORO (INDISPENSABLE):** Antes de realizar cualquier cambio, REVISA la versión de Neovim instalada (`nvim --version`). Las configuraciones de plugins (especialmente **Treesitter** y la API nativa de **LSP**) varían drásticamente entre las versiones 0.10, 0.11 y 0.12+. **NO** propongas cambios basados en versiones anteriores sin confirmar la compatibilidad con el motor nativo de la versión actual (v0.12.1).
 
+Al agregar nuevas funcionalidades a esta configuración:
+...
 1. **Agregar el plugin** en el archivo correspondiente en `lua/plugins/`
 2. **Agregar los keymaps** en `lua/keymaps/` (general.lua, lsp.lua, o telescope.lua)
 3. **Agregar documentación** para el desarrollador de manera amena y concisa al archivo KEYMAPS.md

@@ -1,5 +1,6 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main",
   build = ":TSUpdate",
   lazy = false,
   dependencies = {
@@ -7,31 +8,23 @@ return {
     "nvim-treesitter/nvim-treesitter-context",
   },
   config = function()
-    require("nvim-treesitter").setup({
-      ensure_installed = {
-        "bash", "c", "diff", "html", "javascript", "jsdoc", "json", "jsonc",
-        "lua", "luadoc", "luap", "markdown", "markdown_inline", "python",
-        "query", "regex", "toml", "tsx", "typescript", "vim", "vimdoc",
-        "yaml", "java", "kotlin", "svelte", "css", "scss",
-        "angular", "go", "gomod", "gowork", "gosum", "rust",
-        "dockerfile", "sql", "terraform", "hcl",
-      },
-      highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = false,
-      },
-      indent = { enable = true },
+    local ok, ts = pcall(require, "nvim-treesitter")
+    if not ok then return end
+
+    ts.setup({
+      install_dir = vim.fn.stdpath("data") .. "/site",
     })
 
-    -- Forzar el inicio de Treesitter en Neovim 0.11
-    vim.api.nvim_create_autocmd({ "FileType" }, {
-      callback = function()
-        local bufnr = vim.api.nvim_get_current_buf()
-        local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
-        if lang then
-          pcall(vim.treesitter.start, bufnr, lang)
-        end
-      end,
+    -- Instalación asíncrona de parsers
+    -- Incluimos vim, vimdoc y lua para que sus queries coincidan con los parsers del plugin
+    -- Seguimos omitiendo markdown y markdown_inline para usar los nativos de Neovim 0.12
+    ts.install({
+      "bash", "c", "diff", "html", "javascript", "jsdoc", "json",
+      "lua", "luadoc", "luap", "python", "regex", "toml", "tsx", "typescript",
+      "vim", "vimdoc", "query",
+      "yaml", "java", "svelte", "css", "scss",
+      "angular", "go", "gomod", "gowork", "gosum", "rust",
+      "dockerfile", "sql", "terraform", "hcl",
     })
   end,
 }

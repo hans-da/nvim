@@ -15,8 +15,6 @@ return {
       "yamlls",
       "clangd",
       "jdtls",
-      "kotlin-language-server",
-      "ktlint",
       "gopls",
       "goimports",
       "gofumpt",

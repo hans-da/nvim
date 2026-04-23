@@ -1,16 +1,19 @@
 # Neovim Configuration - Documentación Completa
 
-## Requisitos
-- Neovim 0.12+
-- Git
-- npm (para LSPs)
+## Requisitos del Sistema (Fedora Linux)
 
-## Instalación
+Para que todos los plugins (especialmente **Treesitter** y **LSPs**) funcionen correctamente, asegúrate de tener instaladas las siguientes dependencias:
+
 ```bash
-git clone https://github.com/tu-usuario/nvim-config ~/.config/nvim
-nvim
+# Herramientas esenciales de compilación y descarga
+sudo dnf install git curl tar unzip make gcc-c++ ripgrep fd-find
+
+# REQUERIDO para la nueva arquitectura de Treesitter (Neovim 0.12+)
+sudo dnf install tree-sitter-cli
+
+# Recomendado para LSPs (Mason)
+sudo dnf install nodejs npm python3 python3-pip
 ```
-Los plugins se instalarán automáticamente con lazy.nvim.
 
 ---
 
@@ -125,7 +128,6 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `emmet_ls` - Emmet
 - `lua_ls` - Lua
 - `pyright` - Python
-- `kotlin_language_server` - Kotlin
 - `jsonls` - JSON
 - `yamlls` - YAML
 - `clangd` - C/C++
@@ -143,7 +145,7 @@ Los siguientes servidores se instalan automáticamente con Mason:
 - `query`, `regex`
 - `toml`, `tsx`, `typescript`
 - `vim`, `vimdoc`, `yaml`
-- `kotlin`, `java`
+- `java`
 - `svelte`, `css`, `scss`, `sass`, `less`
 - `angular`, `rust`
 
@@ -330,10 +332,6 @@ Los siguientes servidores se instalan automáticamente con Mason:
 **Error: Key does not exist: actions.which_buf**
 - Causa: La acción `which_buf` no existe en telescope
 - Solución: Usar `"which_key"` en mappings en lugar de `actions.which_buf`
-
-**Error: Símbolos básicos de Kotlin no reconocidos (ej. `println`)**
-- Causa: Kotlin Language Server (`kotlin_language_server`) requiere estar dentro de un proyecto estructurado (como Gradle o Maven). Sin esto, no puede enlazar la Standard Library (stdlib) donde reside `println`.
-- Solución: Crea un proyecto con Gradle (`gradle init`), tener Kotlin instalado en tu OS, y abrir Neovim desde el directorio raíz del proyecto (donde está `build.gradle.kts` o `build.gradle`). Construye el proyecto una vez (`./gradlew build`) para descargar dependencias.
 
 ---
 

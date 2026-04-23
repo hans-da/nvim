@@ -85,7 +85,6 @@ return {
           "--jvm-arg=-javaagent:/home/hrlm/.local/share/nvim/mason/packages/jdtls/lombok.jar",
         },
       },
-      kotlin_language_server = {},
       gopls = {
         settings = {
           gopls = {
