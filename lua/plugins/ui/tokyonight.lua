@@ -21,7 +21,10 @@ return {
     dim_inactive = false,
     lualine_bold = false,
     on_colors = function(colors) end,
-    on_highlights = function(highlights, colors) end,
+    on_highlights = function(highlights, colors)
+      highlights["@module"] = { fg = colors.fg } -- Resalta los módulos como texto normal/variable
+      highlights["@module.builtin"] = { fg = colors.red } -- Opcional: Módulos built-in en otro color
+    end,
   },
   config = function(_, opts)
     require("tokyonight").setup(opts)
