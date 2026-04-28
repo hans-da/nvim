@@ -127,3 +127,12 @@ A través de Mason (LSP) y Treesitter, el entorno está preconfigurado para auto
 -  **Error: 'notify' extension doesn't exist**: Asegúrate de no usar `telescope.load_extension("notify")` sin instalar el plugin primero.
 -  **Error: invalid key: margin/position en which-key**: Utiliza la configuración simplificada sin opciones deprecated.
 -  **Error: Key does not exist: actions.which_buf**: La acción `which_buf` no existe en Telescope, usar `"which_key"` en su lugar.
+
+## ✨ Gestión de Transparencia
+Gracias al plugin `vim-transparent`, puedes alternar entre el fondo del tema y la transparencia de tu terminal:
+
+- `:TransparentToggle` - Alternar transparencia (On/Off).
+- `:TransparentEnable` - Activar transparencia.
+- `:TransparentDisable` - Desactivar transparencia (Vuelve al fondo configurado en Tokyonight).
+
+*Nota: La transparencia depende de la configuración de tu terminal (Alacritty, Kitty, WezTerm, etc.).*
