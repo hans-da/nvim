@@ -127,9 +127,11 @@ A través de Mason (LSP) y Treesitter, el entorno está preconfigurado para auto
 -  **Error: 'notify' extension doesn't exist**: Asegúrate de no usar `telescope.load_extension("notify")` sin instalar el plugin primero.
 -  **Error: invalid key: margin/position en which-key**: Utiliza la configuración simplificada sin opciones deprecated.
 -  **Error: Key does not exist: actions.which_buf**: La acción `which_buf` no existe en Telescope, usar `"which_key"` en su lugar.
+-  **Error con gd/gi/gr/gt y Telescope**: Neovim no encuentra el módulo si Telescope se carga de forma diferida ("lazy loading"). Envuélvelos siempre en una función anónima `function() require("telescope.builtin").lsp_definitions() end`.
+-  **Bug Conocido (Pendiente):** En el autocompletado de la línea de comandos (`:`), al navegar por las sugerencias con las flechas, el texto de la barra de comandos no se actualiza inmediatamente (comportamiento de previsualización no compatible por bug en `cmp-cmdline`).
 
 ## ✨ Gestión de Transparencia
-Gracias al plugin `vim-transparent`, puedes alternar entre el fondo del tema y la transparencia de tu terminal:
+Gracias al plugin `transparent.nvim`, puedes alternar entre el fondo del tema y la transparencia de tu terminal:
 
 - `:TransparentToggle` - Alternar transparencia (On/Off).
 - `:TransparentEnable` - Activar transparencia.

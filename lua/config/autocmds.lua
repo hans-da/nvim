@@ -40,11 +40,11 @@ autocmd("LspAttach", {
       vim.keymap.set("n", keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
     end
 
-    map("gd", require("telescope.builtin").lsp_definitions, "Goto Definition")
+    map("gd", function() require("telescope.builtin").lsp_definitions() end, "Goto Definition")
     map("gD", vim.lsp.buf.declaration, "Goto Declaration")
-    map("gi", require("telescope.builtin").lsp_implementations, "Goto Implementation")
-    map("gr", require("telescope.builtin").lsp_references, "Goto References")
-    map("gt", require("telescope.builtin").lsp_type_definitions, "Goto Type Definition")
+    map("gi", function() require("telescope.builtin").lsp_implementations() end, "Goto Implementation")
+    map("gr", function() require("telescope.builtin").lsp_references() end, "Goto References")
+    map("gt", function() require("telescope.builtin").lsp_type_definitions() end, "Goto Type Definition")
     map("K", vim.lsp.buf.hover, "Hover Documentation")
     map("<leader>sh", vim.lsp.buf.signature_help, "Signature Help")
     

@@ -1,5 +1,22 @@
 return {
-  "tribela/vim-transparent",
-  lazy = false, -- Queremos que actúe desde el principio
-  priority = 1001, -- Un poco más que el tema para que sobrescriba los highlights
+  "xiyaowong/transparent.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("transparent").setup({
+      groups = {
+        'Normal', 'NormalNC', 'Comment', 'Constant', 'Special', 'Identifier',
+        'Statement', 'PreProc', 'Type', 'Underlined', 'Todo', 'String', 'Function',
+        'Conditional', 'Repeat', 'Operator', 'Structure', 'LineNr', 'NonText',
+        'SignColumn', 'CursorLine', 'CursorLineNr', 'StatusLine', 'StatusLineNC',
+        'EndOfBuffer',
+      },
+      extra_groups = {
+        "NormalFloat", "FloatBorder", "TelescopeNormal", "TelescopeBorder",
+        "TelescopePromptBorder", "SagaBorder", "DiagnosticVirtualTextInfo",
+        "DiagnosticVirtualTextWarn", "DiagnosticVirtualTextError", "DiagnosticVirtualTextHint",
+      },
+      exclude_groups = {},
+    })
+  end,
 }

@@ -21,9 +21,9 @@ return {
     dim_inactive = false,
     lualine_bold = false,
     on_colors = function(colors)
-      colors.bg = "#0f0f12" -- Gris casi negro con un toque azulado
-      colors.bg_dark = "#0a0a0d" -- Paneles laterales aún más oscuros
-      colors.bg_float = "#0a0a0d" -- Ventanas flotantes
+      colors.bg = "#16161f" -- Gris azulado muy oscuro, más claro que el anterior pero sigue siendo negro profundo
+      colors.bg_dark = "#101014" -- Paneles laterales
+      colors.bg_float = "#101014" -- Ventanas flotantes
     end,
     on_highlights = function(highlights, colors)
       highlights["@module"] = { fg = colors.fg } -- Resalta los módulos como texto normal/variable

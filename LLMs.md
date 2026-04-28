@@ -370,6 +370,18 @@ bash, c, diff, html, javascript, jsdoc, json, jsonc, lua, luadoc, luap, markdown
    - Causa: Configuración antigua de spec
    - Solución: Usar config simplificada sin spec manual
 
+6. **Bug en autocompletado de comandos (cmp-cmdline)**
+   - **Problema:** Al utilizar el autocompletado en la línea de comandos (`:`), navegar por las opciones con las flechas no actualiza el texto de la caja de diálogo inmediatamente si se usa `SelectBehavior.Insert`.
+   - **Estado:** Resolución pendiente. Actualmente se mantiene la configuración `preset.cmdline()` mínima (comportamiento de "Select") para evitar el bug, sacrificando la previsualización del texto en la caja durante la selección. El autocompletado de búsqueda (`/`) sí funciona correctamente.
+
+7. **Error al invocar Telescope para LSP (gd, gr, gi, gt)**
+   - **Problema:** Fallo al usar estos atajos en el evento `LspAttach`.
+   - **Causa:** Carga diferida ("lazy loading") de Telescope. La evaluación de `require("telescope.builtin")...` ocurre antes de que el plugin se inicie.
+   - **Solución:** Envolver la llamada en una función anónima en los keymaps: `function() require("telescope.builtin").lsp_definitions() end`.
+
+8. **Transparencia en Neovim**
+   - Se utiliza el plugin `xiyaowong/transparent.nvim` en lugar de la transparencia nativa del tema. Se activa con `:TransparentToggle`.
+
 ### API de Neovim 0.11+
 Esta configuración usa la API nativa de LSP de Neovim 0.10+:
 - `vim.lsp.config` en lugar de `lspconfig`
