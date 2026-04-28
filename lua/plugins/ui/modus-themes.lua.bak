@@ -1,0 +1,13 @@
+return {
+  "miikanissi/modus-themes.nvim",
+  lazy = false,
+  priority = 1000,
+  opts = {
+    on_colors = function(colors) end,
+    on_highlights = function(highlights, colors) end,
+  },
+  config = function(_, opts)
+    require("modus-themes").setup(opts)
+    vim.cmd.colorscheme("modus_vivendi") -- Usamos directamente la variante oscura
+  end,
+}
