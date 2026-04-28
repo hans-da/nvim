@@ -1,10 +1,11 @@
 return {
   "hrsh7th/nvim-cmp",
-  event = "InsertEnter",
+  event = { "InsertEnter", "CmdlineEnter" },
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
     "hrsh7th/cmp-buffer",
     "hrsh7th/cmp-path",
+    "hrsh7th/cmp-cmdline",
     "saadparwaiz1/cmp_luasnip",
     "L3MON4D3/LuaSnip",
   },
@@ -77,10 +78,92 @@ return {
     }
   end,
   config = function(_, opts)
+    local cmp = require("cmp")
     for _, source in ipairs(opts.sources) do
       source.group_index = source.group_index or 1
     end
-    require("cmp").setup(opts)
+    cmp.setup(opts)
+
+    -- Mapeos específicos para búsqueda (mantiene SelectBehavior.Insert)
+    local search_mappings = {
+      ["<Tab>"] = {
+        c = function()
+          if cmp.visible() then
+            cmp.select_next_item({ behavior = cmp.SelectBehavior.Insert })
+          else
+            cmp.complete()
+          end
+        end,
+      },
+      ["<S-Tab>"] = {
+        c = function()
+          if cmp.visible() then
+            cmp.select_prev_item({ behavior = cmp.SelectBehavior.Insert })
+          else
+            cmp.complete()
+          end
+        end,
+      },
+      ["<Down>"] = {
+        c = function()
+          if cmp.visible() then
+            cmp.select_next_item({ behavior = cmp.SelectBehavior.Insert })
+          else
+            vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Down>", true, true, true), "n", true)
+          end
+        end,
+      },
+      ["<Up>"] = {
+        c = function()
+          if cmp.visible() then
+            cmp.select_prev_item({ behavior = cmp.SelectBehavior.Insert })
+          else
+            vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Up>", true, true, true), "n", true)
+          end
+        end,
+      },
+      ["<C-n>"] = { c = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert }) },
+      ["<C-p>"] = { c = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }) },
+      ["<C-e>"] = { c = cmp.mapping.abort() },
+    }
+
+    -- Aplicamos a la búsqueda (/)
+    cmp.setup.cmdline({ "/", "?" }, {
+      mapping = search_mappings,
+      sources = {
+        { name = "buffer" }
+      }
+    })
+
+    -- Aplicamos a los comandos (:) con una configuración minimalista
+    cmp.setup.cmdline(":", {
+      mapping = cmp.mapping.preset.cmdline({
+        ["<Down>"] = {
+          c = function(fallback)
+            if cmp.visible() then
+              cmp.select_next_item()
+            else
+              fallback()
+            end
+          end,
+        },
+        ["<Up>"] = {
+          c = function(fallback)
+            if cmp.visible() then
+              cmp.select_prev_item()
+            else
+              fallback()
+            end
+          end,
+        },
+      }),
+      sources = cmp.config.sources({
+        { name = "path" }
+      }, {
+        { name = "cmdline" }
+      })
+    })
+
     require("luasnip.loaders.from_lua").load({ paths = vim.fn.stdpath("config") .. "/lua/plugins/editor/snippets/" })
   end,
 }
